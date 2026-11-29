@@ -5,7 +5,7 @@
 
 int id_search(struct Student students[], int count, char id[]){
 	int ref;
-	for(int i = 0, i < count, i++){
+	for(int i = 0; i < count; i++){
 		if (!strcmp(students[i].id, id)){
 			ref = i;
 			return ref;
@@ -16,7 +16,7 @@ int id_search(struct Student students[], int count, char id[]){
 
 int course_search(struct Course courses[], int course_count, char course_name[]){
 	int course_ref;
-	for(int i = 0, i < course_count, i++){
+	for(int i = 0; i < course_count; i++){
 		if (!strcmp(courses[i].name, course_name)){
 			course_ref = i;
 			return course_ref;
@@ -28,7 +28,7 @@ int course_search(struct Course courses[], int course_count, char course_name[])
 
 double calculate_gpa(struct Student students[], int ref){
 	double gpa_total = 0;
-	for(int i = 0, i < students[ref].course_count, i++){
+	for(int i = 0; i < students[ref].course_count; i++){
 		double gpa;
 		if(!strcmp(students[ref].courses[i].gpa, "A")){
 			gpa = 4.0;
@@ -65,7 +65,7 @@ void print_record(struct Student students[], int ref, double gpa){
 	printf("Student Record for ID:%s\n", students[ref].id);
 	printf("Name: %s\n", students[ref].name);
 	printf("Major %s\n", students[ref].major);
-	for(int i = 0, i < students[ref].course_count, i++){
+	for(int i = 0; i < students[ref].course_count; i++){
 		printf("Course %d information:\n", i);
 		printf("Course name: %s\n", students[ref].courses[i].name);
 		printf("Course credits: %d\n", students[ref].courses[i].credits);
