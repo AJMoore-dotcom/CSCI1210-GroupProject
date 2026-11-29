@@ -17,16 +17,15 @@ int check_password(struct Student students[], int ref){
 
 	printf("Please enter your password: ");
 
-	while(scanf("%49s", password) == 1){
+	if(scanf("%49s", password) == 1){
 		if(strcmp(students[ref].password, password) == 0){
-		printf("Login successful.\n");
-		return 1;
+			printf("Login successful.\n");
+			return 1;
 		}
-
-	printf("Incorrect password. Please try again: ");
 	}
+	printf("\nIncorrect password. Please try again: ");
+			return 0;
 
-	return 0;
 }
 
 int new_profile(struct Student students[], int count){

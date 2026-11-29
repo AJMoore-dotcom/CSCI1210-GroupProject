@@ -1,5 +1,5 @@
 int main(void){
-	struct Student students[];
+	struct Student students[100];
 	int count = load_students(students);
 	if (count == -1){
 		printf("Error loading students\n");
@@ -12,6 +12,19 @@ int main(void){
 		printf("Invalid ID\n");
 		return 1;
 	}
-	int ref = id_search(students, count, id)	
-
+	int ref = id_search(students, count, id);
+	if (ref == -1){
+		if (!new_profile(students, count)){
+			clear(students, count);
+		}
+		return 0;
+	}
+	if(!check_password(students, ref)){
+		return 1;
+	}
+	int gpa == calculate_gpa(students, ref);
+	print_record(students, ref, gpa);
+	update_profile(students, count, ref);
+	save_students(students, count);
+	clear(students);
 }
