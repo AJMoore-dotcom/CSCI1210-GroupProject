@@ -20,7 +20,7 @@ static int read_field(FILE *fp, char label[],
 
     line[strcspn(line, "\n")] = '\0';
 
-    int length = strlen(label);
+    size_t length = strlen(label);
 
     if (strncmp(line, label, length) != 0)
     {
@@ -28,6 +28,11 @@ static int read_field(FILE *fp, char label[],
     }
 
     if (strlen(line + length) >= size)
+    {
+        return 0;
+    }
+
+    if (strlen(line + length) == 0)
     {
         return 0;
     }
@@ -123,6 +128,11 @@ int load_students(struct Student students[])
             }
 
             break;
+        }
+
+        if (strchr(line, '\n') == NULL && !feof(fp))
+        {
+             goto load_error;
         }
 
         line[strcspn(line, "\n")] = '\0';
