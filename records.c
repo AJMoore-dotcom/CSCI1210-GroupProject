@@ -109,7 +109,7 @@ void update_profile(struct Student students[], int count, int ref){
 					continue;
 				}
 			}
-			students[ref].id = temp_id;
+			strcpy(students[ref].id, temp_id);
 			printf("\n");
 		}
 		if (answer == 3){

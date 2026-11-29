@@ -29,7 +29,7 @@ double calculate_gpa(struct Student students[], int ref); //Annabeth
 void update_profile(struct Student students[], int count, int ref); //Annabeth
 int course_search(struct Course courses[], int course_count, char course_name[]); //Annabeth
 int check_password(struct Student students[], int ref); //Onix
-void new_profile(struct Student students[], int count); //Onix
+int new_profile(struct Student students[], int count); //Onix
 int id_duplicate(struct Student students[], int count, char id[]); //Onix
 
 #endif
