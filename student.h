@@ -23,7 +23,7 @@ int load_students(struct Student students[]); //Augustine
 int save_students(struct Student students[], int count); //Augustine
 int validate_id(char id[]); // Augustine
 int validate_grade(char grade[]); // Augustine
-void clear(struct Student students[], count); //Augustine
+void clear(struct Student students[], int count); //Augustine
 void print_record(struct Student students[], int ref, double gpa); //Annabeth
 int id_search(struct Student students[], int count, char id[]); // Annabeth
 double calculate_gpa(struct Student students[], int ref); //Annabeth

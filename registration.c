@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <string.h>
 #include "student.h"
@@ -36,7 +35,7 @@ int new_profile(struct Student students[], int count){
 
 	if(count < 0 || count >= 100){
 		printf("Student capacity reached.\n");
-		return;
+		return 0;
 	}
 
 	students[count + 1].id[0] = '\0';
@@ -45,7 +44,7 @@ int new_profile(struct Student students[], int count){
 
 	while(1){
 		if(scanf("%99s", id) != 1){
-		return;
+		return 0;
 		}
 
 		if(!validate_id(id)){
@@ -94,7 +93,7 @@ printf("Please enter your course credits: ");
 	printf("Invalid credits. Please try again: ");
 	}
 
-	students[count + 1].courses[0].credits = credits;
+	students[count].courses[0].credits = credits;
 
 	printf("Please enter your course grade: ");
 
@@ -111,11 +110,11 @@ printf("Please enter your course credits: ");
 	continue;
 	}
 
-	strcpy(students[count + 1].courses[0].grade, grade);
+	strcpy(students[count].courses[0].grade, grade);
 
-	students[count + 1].course_count = 1;
+	students[count].course_count = 1;
 
-	strcpy(students[count + 1].id, id);
+	strcpy(students[count].id, id);
 
 	printf("Student profile successfully created.\n");
 	return 1;
